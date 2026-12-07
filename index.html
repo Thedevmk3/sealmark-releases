@@ -143,6 +143,31 @@
 .os-card .btn { margin-top: auto; align-self: flex-start; }
 .os-card { display: flex; flex-direction: column; }
 .os-card .soon { margin-top: auto; font-size: var(--t-small); }
+
+/* phone fixes (390 and narrower) */
+.name-strip { object-fit: contain; background: #fff; }
+@media (max-width: 639px) {
+  /* hero: the screenshot at a readable size, cut by the frame at its right like the desktop window */
+  .hero__art .d-win__shot { width: 170%; max-width: none; margin-top: -64px; }
+  /* app-frame: the certificate fills the pane, no empty grey block under it */
+  main > section#app > .wrap > .app.ui.fill { flex: none; height: auto; }
+  .app > .app__pane--open::after { display: none; }
+  .app__cert { height: auto; place-items: center; }
+  /* files card: two whole file tiles */
+  #features .card:has(.ui-files) .panel { --p-h: 196px; }
+  #features .ui-file:nth-child(n+3) { display: none; }
+  #features .ui-file__name { font-size: 12px; }
+  /* faq: air between the certificate and the first question */
+  .faq-cert { margin-bottom: var(--s-4); }
+  /* download cards: the mark as a short strip on top, the facts across the full card */
+  .os-grid > .os-card { display: flex; flex-direction: column; }
+  #download .os-grid > .os-card > .panel { --p-h: 64px; height: var(--p-h); margin: calc(-1 * var(--c-pad) + var(--c-gap)) calc(-1 * var(--c-pad) + var(--c-gap)) var(--s-4); }
+  .os-mark { width: 36px; height: 36px; }
+  .os-card dl { margin: var(--s-2) 0 var(--s-3); }
+  .os-card dl div { align-items: baseline; }
+  .os-card dd { text-align: right; }
+  .os-grid > .os-card > a.btn.btn { align-self: stretch; margin-top: var(--s-2); }
+}
 </style>
 </head>
 <body>
@@ -331,7 +356,7 @@
           <h2 id="privacy-h">Privacy: student data stays on your computer.</h2>
           <p class="t-lead">Sealmark has no account, no cloud and no upload. It reads the sheet, writes the PDFs to a folder you choose, and makes no internet connection while it works.</p>
         </div>
-        <div class="span-6 start-7 frame privacy-cert"><img class="frame__img" src="img/cert-asha.jpg" alt="A finished certificate for Asha Rao, made on the office computer" width="1800" height="1272" loading="lazy"></div>
+        <div class="span-6 start-7 frame frame--photo privacy-cert"><img class="frame__img" src="img/cert-asha.jpg" alt="A finished certificate for Asha Rao, made on the office computer" width="1800" height="1272" loading="lazy"></div>
       </div>
       <div class="grid stats-row" data-moment="counter-rolls">
         <div class="stat span-3"><p class="t-stat">0</p><p class="t-small muted">internet connections while it works</p></div>
@@ -373,7 +398,7 @@
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid">
-        <div class="span-5 stack-6"><h2 id="faq-h">Questions from schools</h2><div class="frame faq-cert"><img class="frame__img" src="img/cert-ravi-sm.jpg" alt="A finished certificate for Ravi Menon" width="1100" height="777" loading="lazy"></div></div>
+        <div class="span-5 stack-6"><h2 id="faq-h">Questions from schools</h2><div class="frame frame--photo faq-cert"><img class="frame__img" src="img/cert-ravi-sm.jpg" alt="A finished certificate for Ravi Menon" width="1100" height="777" loading="lazy"></div></div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Which files make a certificate?</h3><p>Designs as PDF, PNG or JPG. Student lists as Excel (.xlsx, .xls) or CSV, one row per student.</p></div>
           <div class="faq__item"><h3>Windows says it protected my PC.</h3><p>Click More info, then Run anyway. The trial is not yet signed with a publisher certificate.</p></div>
