@@ -144,6 +144,10 @@
 .os-card { display: flex; flex-direction: column; }
 .os-card .soon { margin-top: auto; font-size: var(--t-small); }
 
+/* powered-by credit */
+.footer__legal { align-items: center; }
+.footer__legal .powered a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.footer__legal .powered a:hover { text-decoration-color: currentColor; }
 /* phone fixes (390 and narrower) */
 .name-strip { object-fit: contain; background: #fff; }
 @media (max-width: 639px) {
@@ -433,6 +437,7 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Sealmark</span>
+        <span class="powered">Powered by <a href="https://www.mmtechlabs.com/" target="_blank" rel="noopener">MMTechLabs</a></span>
       </div>
     </div>
   </div>
